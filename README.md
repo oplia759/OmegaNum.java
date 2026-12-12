@@ -1,5 +1,3 @@
-# OmegaNum.java
-
 # OmegaNum for Minecraft
 
 A Java port of [OmegaNum.js](https://github.com/Naruyoko/OmegaNum.js), packaged as a
