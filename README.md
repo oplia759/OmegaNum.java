@@ -1,7 +1,10 @@
 # OmegaNum for Minecraft
 
+[CurseForge page](https://www.curseforge.com/minecraft/mc-mods/omeganum)
+
 A Java port of [OmegaNum.js](https://github.com/Naruyoko/OmegaNum.js), packaged as a
-Forge 1.20.1 library mod. It gives other mods an arbitrary-size number type that can
+Minecraft library mod for **Forge, NeoForge and Fabric** across multiple game
+versions. It gives other mods an arbitrary-size number type that can
 represent values far beyond the `double` range - the same kind of numbers used by
 incremental games: `1e100`, `10^^100`, `10{3}5`, `E100#3`, and so on.
 
@@ -10,11 +13,20 @@ differential tests (see [Verification](#verification)).
 
 ## Requirements
 
-- Minecraft 1.20.1 - Forge 47.x, Java 17 (main project)
-- Minecraft 1.21.1 - Forge 52.x, Java 21 (`mc1.21.1/` project) | Coming soon
+All builds share the same core sources (`src/main/java/com/omeganum/OmegaNum.java`);
+each version only adds its small loader/version wrapper.
 
-Only these two versions are supported for now; the code is kept version-independent
-where possible so more can be added later.
+| Minecraft | Loader | Java | Project |
+|-----------|--------|------|---------|
+| 1.20.1 | Forge 47.x | 17 | `.` (root) |
+| 1.21.1 | Forge 52.x | 21 | `mc1.21.1/` |
+| 1.21.1 | NeoForge 21.1.x | 21 | `mc1.21.1-neoforge/` |
+| 1.21.1 | Fabric | 21 | `mc1.21.1-fabric/` |
+| 26.4 | Fabric | 25 | `mc26.4-fabric/` |
+
+Java is the game's requirement for that Minecraft version. Some Gradle/Loom
+processes themselves need a newer JDK than the game (e.g. Loom on 1.21.1 needs
+Java 25 to run Gradle while still compiling with the Java 21 toolchain).
 
 ## Using it from another mod
 
@@ -111,8 +123,8 @@ Ops for the two-operand form: `add sub mul div pow root mod tetr slog log10 ln
 exp sqrt fact gamma rec choose ssqrt lambertw sroot pent`.
 
 For anything beyond pentation, use the `arrow`/`hyper` form with an explicit
-arrow count. It is capped at 6 arrows in game so the server thread cannot be
-locked up.
+arrow count. Up to 50 arrows are accepted, and an internal operation budget
+aborts a computation that would take too long instead of locking up the game.
 
 Examples:
 
@@ -126,21 +138,25 @@ Examples:
 
 ## Building
 
-For Minecraft 1.20.1 (Java 17):
+Build every project at once (recommended) - the jars are collected into
+`build\dists`:
 
-```bash
-./gradlew build
+```powershell
+powershell -File .\build-all.ps1
 ```
 
-For Minecraft 1.21.1 (Java 21, Forge 52.x):
+Or build one project (all use their own Gradle wrapper):
 
 ```bash
-cd mc1.21.1
-./gradlew build
+./gradlew build                      # 1.20.1 Forge (Java 17)
+cd mc1.21.1           && ./gradlew build   # 1.21.1 Forge (Java 21)
+cd mc1.21.1-neoforge  && ./gradlew build   # 1.21.1 NeoForge (Java 21)
+cd mc1.21.1-fabric    && ./gradlew build   # 1.21.1 Fabric (Gradle on Java 25, toolchain 21)
+cd mc26.4-fabric     && ./gradlew build   # 26.4 Fabric (Java 25)
 ```
 
 The mod jars are written to each project's `build/libs/`. The first build
-downloads Gradle, Forge and Minecraft artifacts, so it needs internet access.
+downloads Gradle, loader and Minecraft artifacts, so it needs internet access.
 
 ## Publishing
 
@@ -202,12 +218,17 @@ Measured with `com.omeganum.Benchmark` on the development machine:
 ## Project layout
 
 ```
-src/main/java/com/omeganum/OmegaNum.java         the port
+src/main/java/com/omeganum/OmegaNum.java         the port (shared by every version)
 src/main/java/com/omeganum/OmegaNumMod.java       Forge entry point + commands
 src/main/java/com/omeganum/OmegaNumNbt.java       NBT serialization
 src/main/java/com/omeganum/OmegaNumNetwork.java   packet serialization
 src/test/java/com/omeganum/                     tests and benchmark
-docs/                                           CurseForge page content
+mc1.21.1/                                       Forge 1.21.1 project
+mc1.21.1-neoforge/                              NeoForge 1.21.1 project
+mc1.21.1-fabric/                                Fabric 1.21.1 project
+mc26.4-fabric/                                  Fabric 26.4 project (unobfuscated MC)
+build-all.ps1                                   builds every project into build\dists
+docs/                                           CurseForge page content + roadmap
 tools/                                          CurseForge upload script
 reference/                                     original OmegaNum.js + vector generators
 ```
@@ -216,4 +237,3 @@ reference/                                     original OmegaNum.js + vector gen
 
 MIT - see [LICENSE](LICENSE). OmegaNum.js is by Naruyoko; this port keeps the same
 algorithm and structure.
-
