@@ -1,0 +1,124 @@
+﻿To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Minecraft Mavenizer 0.5.21 by Forge Development LLC
+  Output:             C:\Users\boonthi\OmegaNumMod\mc1.21.1\.gradle\mavenizer\repo
+  Output JSON:        C:\Users\boonthi\OmegaNumMod\mc1.21.1\.gradle\mavenizer\dependencies\default.json
+  Dependencies Only:  false
+  Cache:              C:\Users\boonthi\scoop\apps\gradle\current\.gradle\caches\minecraftforge\forgegradle\mavenizer\caches
+  JDK Cache:          C:\Users\boonthi\scoop\apps\gradle\current\.gradle\caches\minecraftforge\forgegradle\mavenizer\caches
+  Offline:            false
+  Cache Only:         false
+  Ignore Cache:       false
+  Mappings:           official-1.21.1
+  Foreign Repos:      [https://repo.maven.apache.org/maven2/, https://maven.minecraftforge.net/, https://libraries.minecraft.net/]
+  GradleVariantHack:  true
+  Disable Gradle:     false
+  Stub Jars:          false
+
+Processing Minecraft dependency: net.minecraftforge:forge:1.21.1-52.1.21
+Processing Minecraft Forge (userdev): 1.21.1-52.1.21
+Mappings Zip
+  extract[mappings]
+  downloadLauncherManifest
+  downloadVersionJson[1.21.1]
+  download[1.21.1][client_mappings]
+  mergeMappings
+  download[1.21.1][server_mappings]
+  srg2names[official-1.21.1]
+Mappings POM
+  pom[mappings_official]
+Mappings map2obf
+  mapped2obf[official-1.21.1]
+Mappings map2srg
+  mapped2srg[official-1.21.1]
+Client Extra
+  download[1.21.1][client]
+  extract[mappings]
+  mergeMappings
+  extra[client]
+Client Maven POM
+  pom[client-extra]
+Sources
+  stripClient
+  download[1.21.1][server]
+  extractServer
+  stripServer
+  merge
+  listLibraries
+  rename
+  modifyAccess
+  stripSides
+  decompile
+  extract[inject]
+  inject
+  patch
+  patch[forge]
+  downloadSources
+  injectSources[forge]
+  remap[forge][official-1.21.1][javadoc]
+  remap[forge][official-1.21.1][javadoc][variants]
+Classes
+  recompile[forge][official-1.21.1]
+    Cache miss!
+    java.lang.Exception: Cache miss! Stacktrace for Information Only
+    	at net.minecraftforge.mcmaven.impl.Mavenizer.assertNotCacheOnly(Mavenizer.java:60)
+    	at net.minecraftforge.mcmaven.impl.Mavenizer.checkCache(Mavenizer.java:94)
+    	at net.minecraftforge.mcmaven.impl.tasks.RecompileTask.recompileSourcesImpl(RecompileTask.java:76)
+    	at net.minecraftforge.mcmaven.impl.tasks.RecompileTask.lambda$recompileSources$0(RecompileTask.java:63)
+    	at net.minecraftforge.mcmaven.impl.util.Task$Simple.execute(Task.java:145)
+    	at net.minecraftforge.mcmaven.impl.tasks.RecompileTask.execute(RecompileTask.java:46)
+    	at net.minecraftforge.mcmaven.impl.util.Task$Simple.execute(Task.java:131)
+    	at net.minecraftforge.mcmaven.impl.repo.forge.InjectTask.execute(InjectTask.java:41)
+    	at net.minecraftforge.mcmaven.impl.repo.Repo$PendingArtifact.get(Repo.java:243)
+    	at net.minecraftforge.mcmaven.impl.MinecraftMaven.finalize(MinecraftMaven.java:408)
+    	at net.minecraftforge.mcmaven.impl.MinecraftMaven.createForge(MinecraftMaven.java:241)
+    	at net.minecraftforge.mcmaven.impl.MinecraftMaven.run(MinecraftMaven.java:119)
+    	at net.minecraftforge.mcmaven.cli.MavenTask.run(MavenTask.java:218)
+    	at net.minecraftforge.mcmaven.cli.Main.run(Main.java:70)
+    	at net.minecraftforge.mcmaven.cli.Main.main(Main.java:23)
+
+[Incubating] Problems report is available at: file:///C:/Users/boonthi/OmegaNumMod/mc1.21.1/build/reports/problems/problems-report.html
+
+    Javac failed to execute! Exit code 2
+    --- BEGIN JAVAC LOG ---
+    error: error reading C:\Users\boonthi\scoop\apps\gradle\current\.gradle\caches\minecraftforge\forgegradle\mavenizer\caches\maven\forge\com\google\guava\guava\32.1.2-jre\guava-32.1.2-jre.jar; zip END header not found
+    Process returned non-zero exit value: 2
+    --- END JAVAC LOG ---
+Exception in thread "main" net.minecraftforge.mcmaven.impl.util.Task$DependencyException: Failed to execute task `recompile[forge][official-1.21.1]` which is required by task `injectData[forge][official-1.21.1][variants]->injectData[forge][official-1.21.1]`
+	at net.minecraftforge.mcmaven.impl.util.Task$Simple.execute(Task.java:136)
+	at net.minecraftforge.mcmaven.impl.repo.forge.InjectTask.execute(InjectTask.java:41)
+	at net.minecraftforge.mcmaven.impl.repo.Repo$PendingArtifact.get(Repo.java:243)
+	at net.minecraftforge.mcmaven.impl.MinecraftMaven.finalize(MinecraftMaven.java:408)
+	at net.minecraftforge.mcmaven.impl.MinecraftMaven.createForge(MinecraftMaven.java:241)
+	at net.minecraftforge.mcmaven.impl.MinecraftMaven.run(MinecraftMaven.java:119)
+	at net.minecraftforge.mcmaven.cli.MavenTask.run(MavenTask.java:218)
+	at net.minecraftforge.mcmaven.cli.Main.run(Main.java:70)
+	at net.minecraftforge.mcmaven.cli.Main.main(Main.java:23)
+Caused by: java.lang.RuntimeException: Failed to execute task `recompile[forge][official-1.21.1]`
+	at net.minecraftforge.mcmaven.impl.util.Task$Simple.execute(Task.java:151)
+	at net.minecraftforge.mcmaven.impl.tasks.RecompileTask.execute(RecompileTask.java:46)
+	at net.minecraftforge.mcmaven.impl.util.Task$Simple.execute(Task.java:131)
+	... 8 more
+Caused by: java.lang.RuntimeException: Javac failed to execute! Exit code 2 Source Jar: C:\Users\boonthi\scoop\apps\gradle\current\.gradle\caches\minecraftforge\forgegradle\mavenizer\caches\forge\net\minecraftforge\forge\1.21.1-52.1.21\official\1.21.1\remapped-javadoc.jar
+	at net.minecraftforge.mcmaven.impl.util.ProcessUtils.recompileJar(ProcessUtils.java:353)
+	at net.minecraftforge.mcmaven.impl.tasks.RecompileTask.recompileSourcesImpl(RecompileTask.java:89)
+	at net.minecraftforge.mcmaven.impl.tasks.RecompileTask.lambda$recompileSources$0(RecompileTask.java:63)
+	at net.minecraftforge.mcmaven.impl.util.Task$Simple.execute(Task.java:145)
+	... 10 more
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 'omeganum-1.21.1'.
+> Process 'command 'C:\Users\boonthi\scoop\apps\gradle\current\.gradle\jdks\eclipse_adoptium-25-amd64-windows.2\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 29s
+

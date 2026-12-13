@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Specification-Title: omeganum
+Specification-Vendor: boonthi
+Specification-Version: 1
+Implementation-Title: omeganum-1.21.1
+Implementation-Version: 1.1.0
+Implementation-Vendor: boonthi
+

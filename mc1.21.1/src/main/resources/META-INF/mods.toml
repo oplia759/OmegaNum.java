@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[52,)"
+license="MIT"
+
+[[mods]]
+modId="omeganum"
+version="${file.jarVersion}"
+displayName="OmegaNum"
+logoFile="icon.png"
+authors="boonthi"
+description='''
+A Java port of OmegaNum.js, the arbitrary-size number library used by
+incremental games. Provides numbers far beyond the double range (e.g.
+10^^100, 10{3}5) plus a /omeganum command for testing them in game.
+'''
+
+[[dependencies.omeganum]]
+    modId="forge"
+    mandatory=true
+    versionRange="[52,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.omeganum]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.21.1,1.21.2)"
+    ordering="NONE"
+    side="BOTH"
